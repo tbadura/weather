@@ -41,7 +41,7 @@ public class WeatherServiceImpl implements WeatherService {
                 clientIp = fetchPublicIp();
             }
 
-            String endpoint = String.format("https://api.weatherapi.com/v1/current.json?key=%s&q=%s", apiKey, clientIp);
+            String endpoint = String.format("https://api.weatherapi.com/v1/current.json?key=%s&q=%s&aqi=no", apiKey, clientIp);
             logger.debug("*** Calling Weather API web service from IP address {}", clientIp);
 
             HttpClient client = HttpClient.newHttpClient();
