@@ -56,4 +56,20 @@ class WeatherApplicationTests {
         assertThat(weather.getLocation().getCountry()).isEqualTo("United States of America");
     }
 
+    @Test
+    @EnabledIfEnvironmentVariable(named = "WEATHER_API_KEY", matches = ".+")
+    void serviceTestWithZipCode() {
+        // Verifies that processing zip code works cleanly
+        // Uses New York, NY, USA zip code
+        String zipCode = "10001";
+        Weather weather = weatherService.getWeather(zipCode);
+
+        assertThat(weather).isNotNull();
+        assertThat(weather.getLocation()).isNotNull();
+
+        // Broadened assertions on geolocation
+        assertThat(weather.getLocation().getName()).isEqualTo("New York");
+        assertThat(weather.getLocation().getRegion()).isEqualTo("New York");
+        assertThat(weather.getLocation().getCountry()).isEqualTo("USA");
+    }
 }

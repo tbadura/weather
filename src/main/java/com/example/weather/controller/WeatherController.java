@@ -3,13 +3,13 @@ package com.example.weather.controller;
 import com.example.weather.model.Current;
 import com.example.weather.model.Weather;
 import com.example.weather.service.WeatherService;
-import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.*;
 import java.time.format.DateTimeFormatter;
@@ -33,15 +33,14 @@ public class WeatherController {
      * Simply selects the home view to render by returning its name.
      */
     @RequestMapping({"/", "/weather"})
-    public String home(Locale locale, Model model, HttpServletRequest request) {
+    public String home(Locale locale, Model model, @RequestParam(name = "zipCode", required = false) String zipCode) {
         logger.info("Entering HomeController class. The client locale is {}.", locale);
 
-        // Tomcat's RemoteIpValve automatically extracts the true, validated client IP.
-        // It updates the request object so getRemoteAddr() returns the safe IP directly.
-        String clientIp = request.getRemoteAddr();
+        String enteredZipCode = zipCode == null ? "" : zipCode.trim();
+        String locationQuery = enteredZipCode.isEmpty() ? "auto:ip" : enteredZipCode;
+        model.addAttribute("zipCode", enteredZipCode);
 
-        // Pass the clientIp string to the weather service
-        Weather weather = weatherService.getWeather(clientIp);
+        Weather weather = weatherService.getWeather(locationQuery);
 
         if (weather != null) {
             Current currentConditions = weather.getCurrent();

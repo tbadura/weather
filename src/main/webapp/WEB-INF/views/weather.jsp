@@ -13,6 +13,15 @@
 </head>
 <body>
     <div class="container">
+        <br/>
+        <c:url var="weatherUrl" value="/weather" />
+        <form method="get" action="${weatherUrl}" class="form-inline mb-3">
+            <label for="zipCode" class="mr-2">ZIP code</label>
+            <input id="zipCode" name="zipCode" type="text" class="form-control mr-2"
+                   value="<c:out value='${zipCode}'/>" placeholder="Default location if left blank"
+                   autocomplete="postal-code">
+            <button type="submit" class="btn btn-primary">Update weather</button>
+        </form>
         <h2>The current weather conditions <c:if test="${not empty location}">at ${location.name} ${location.region}</c:if></h2>
         <c:choose>
             <c:when test="${not empty current}">
