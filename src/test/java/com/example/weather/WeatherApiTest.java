@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Tests that actually call the weather service are skipped without a real key.
  */
 @SpringBootTest(properties = "weather.api.key=${WEATHER_API_KEY:dummy-key-for-context-load}")
-class WeatherApplicationTests {
+class WeatherApiTest {
 
     @Autowired
     private WeatherController controller;
